@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wrap a gift</title>
+<title>Gifted with love</title>
+<link rel="icon"  href="icon.png.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Lato:ital,wght@0,400;0,700;1,400&family=Comic+Neue:wght@700&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,7 +186,7 @@ audio { width: 100%; }
 /* calm and easy to read: only the occasion's own colours */
 #review { background: var(--card); color: var(--ink); --deep: color-mix(in srgb, var(--accent) 75%, #000); }
 #review h2 { color: var(--deep); font-size: 2.8rem; }
-#review .to-from { font: 700 1.05rem/1.4 Lato, sans-serif; overflow-wrap: anywhere; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#review .to-from { font: 700 1.05rem/1.4 Lato, sans-serif; overflow-wrap: anywhere; padding-bottom : 12px; border-bottom: 1px solid var(--line); }
 #review .look { gap: 0; }
 #review .look li { padding: 14px 2px; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 45%, transparent); border-radius: 0; }
 #review .look img { width: 60px; height: 60px; }
@@ -1017,7 +1018,7 @@ function buildPage(gift) {
   const page = template.replace("__GIFT__;", () => "__GIFT__;\n" + bouquet + "\n" + cake);
   const themed = recolor(page, gift.greeting);
   const look = gift.greeting === "Merry Christmas" ? "" : COMIC.includes(gift.greeting) ? COMIC_GIFT : lightGift(gift.greeting);
-  return themed.replace("</style>", () => look + tapNote(gift.greeting) + (["Thinking of you", "Happy Birthday"].includes(gift.greeting) ? CURSIVE : "") + openedLook(gift.greeting) + wrapStyle(gift) + "</style>").replace("__GIFT__", () => data);
+  return themed.replace("</style>", () => look + tapNote(gift.greeting) + CURSIVE + openedLook(gift.greeting) + wrapStyle(gift) + "</style>").replace("__GIFT__", () => data);
 }
 
 const ready = $("ready"), box = $("box"), status = $("status"), preview = $("preview"), previewFrame = preview.querySelector("iframe");
